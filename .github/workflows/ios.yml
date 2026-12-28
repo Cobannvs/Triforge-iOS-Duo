@@ -61,17 +61,15 @@ jobs:
           V=$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)
           echo "{\"sdk\":{\"version\":\"$V\",\"rollForward\":\"latestPatch\"}}" > global.json
           dotnet --version
-          dotnet workload search version --take 40 | tee sets.txt
+          dotnet workload search version --take 80 | tee sets.txt
           SET=""; IOS=""
           for v in $(grep -E '^[0-9]+\.[0-9]+\.[0-9]+' sets.txt | awk '{print $1}'); do
             m=$(dotnet workload search version $v --format json 2>/dev/null | python3 -c "import json,sys; d=json.load(sys.stdin); d=d[0] if isinstance(d,list) else d; w=d.get('workloadVersion',d); print(next((str(x) for k,x in (w.get('manifestVersions',w) if isinstance(w,dict) else {}).items() if k.lower()=='microsoft.net.sdk.ios'),''))" 2>/dev/null)
             echo "$v -> ios $m"
-            case "$m" in 26.*) SET=$v; IOS=$m; break;; esac
+            case "$m" in 26.[0-3].*) SET=$v; IOS=$m; break;; esac
           done
           [ -n "$SET" ] || { echo "no workload set for Xcode 26"; exit 1; }
-          XV=$(echo "$IOS" | cut -d. -f1,2)
-          X=$(ls -d /Applications/Xcode_${XV}*.app 2>/dev/null | sort -V | tail -1)
-          [ -n "$X" ] || X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
           echo "workload set $SET (iOS $IOS), Xcode $X"
           sudo xcode-select -s "$X"; xcodebuild -version
           dotnet workload install ios --version $SET
