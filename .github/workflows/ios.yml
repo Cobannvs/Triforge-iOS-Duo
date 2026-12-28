@@ -45,11 +45,14 @@ jobs:
       - name: Xcode
         run: |
           ls /Applications | grep -i xcode
-          sudo xcode-select -s /Applications/Xcode_16.4.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          echo "using $X"; sudo xcode-select -s "$X"
           xcodebuild -version
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: |
+            9.0.x
+            11.0.x
       - name: iOS workload
         run: dotnet workload install ios
       - name: Build
