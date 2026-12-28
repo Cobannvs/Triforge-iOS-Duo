@@ -6,7 +6,7 @@
     the CI's Windows job (MonoGame compiles shaders on Windows only), and dropped in ContentBuilt/ before this builds.
   -->
   <PropertyGroup>
-    <TargetFramework>net11.0-ios</TargetFramework>
+    <TargetFramework>net10.0-ios</TargetFramework>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
     <OutputType>Exe</OutputType>
     <AssemblyName>Triforge</AssemblyName>

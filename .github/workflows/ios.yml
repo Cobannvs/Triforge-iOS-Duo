@@ -52,9 +52,14 @@ jobs:
         with:
           dotnet-version: |
             9.0.x
-            11.0.x
+            10.0.x
+      # .NET 10's iOS tools match the runner's Xcode 26 (.NET 11's want an Xcode not out yet)
       - name: iOS workload
-        run: dotnet workload install ios
+        run: |
+          V=$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)
+          echo "{\"sdk\":{\"version\":\"$V\",\"rollForward\":\"latestPatch\"}}" > global.json
+          cat global.json; dotnet --version
+          dotnet workload install ios
       - name: Build
         run: dotnet build src/Triforge.iOS/Triforge.iOS.csproj -c Release -p:EnableCodeSigning=false -p:ApplicationVersion=${{ github.run_number }}
       - name: Package (unsigned ipa)
