@@ -104,7 +104,7 @@ public sealed class TriforgeEngine : Game
         _display.ApplyMode();
         _display.UpdateTitle(_autoTest.Enabled);
         Window.AllowUserResizing = true;
-#if !ANDROID   // (a phone has no typed text for the game)
+#if !ANDROID && !IOS   // (a phone has no typed text for the game)
         Window.TextInput += (_, e) => Presentation.Ui.UiScreens.Typed(e.Character);   // typed text for the HD screens (the inspector's search)
         Window.FileDrop += (_, e) => Presentation.Input.GivenFiles.Drop(e.Files);
 #endif
@@ -191,11 +191,16 @@ public sealed class TriforgeEngine : Game
     // Escape: the pause menu (HD), saving, resetting and quitting through the game's own paths.
     // ask: "Reset" / "Quit" opens it on that question (Ctrl+R, closing the window).
     private void OpenPauseMenu(string ask) => Presentation.Ui.UiScreens.Open(new Presentation.Ui.PauseScreen(
-        GameSave.CanSave, GameSave.HasUnsavedProgress,
-        save: () => { lock (_audio.Lock) { GameSave.Save(); } },
+        Engine.GameSave.CanSave, Engine.GameSave.HasUnsavedProgress,
+        save: () => { lock (_audio.Lock) { Engine.GameSave.Save(); } },
         reset: _runner.Reset,
         quit: () => { if (!ReportBug.AskFirst(SaveAll, Leave)) Leave(); }, ask));
 
+#if IOS
+    // (iOS refuses Game.Exit: the app itself ends, as when the player leaves a game there)
+    private new void Exit() => System.Environment.Exit(0);
+
+#endif
     private void Leave()
     {
         _exitConfirmed = true;
@@ -211,14 +216,14 @@ public sealed class TriforgeEngine : Game
         bool leaves = Presentation.Ui.UiScreens.OnlyMenus || Presentation.Ui.UiScreens.Count == 1 && Presentation.Ui.UiScreens.Top is Api.ModHdScreen { Age: < 1 };
         if (Engine.Settings.SettingsStore.CurrentFile == 0 || Presentation.Ui.UiScreens.IsOpen && !leaves || screens.IsOpen)
             return true;   // no game file played, or a screen that waits for something else
-        if (!GameSave.CanSave())
+        if (!Engine.GameSave.CanSave())
         {
             if (lastTime && !Presentation.Ui.UiScreens.IsOpen)
                 OpenPauseMenu("Reset");
             return lastTime;
         }
         Presentation.Ui.UiScreens.CloseAll();
-        lock (_audio.Lock) { GameSave.Save(); }
+        lock (_audio.Lock) { Engine.GameSave.Save(); }
         _runner.Reset();
         const int kFiles = 1, kMost = 3000;
         int frames = 0;

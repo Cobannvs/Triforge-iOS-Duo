@@ -12,6 +12,8 @@
     <AssemblyName>Triforge</AssemblyName>
     <RootNamespace>Triforge.Ios</RootNamespace>
     <Nullable>disable</Nullable>
+    <!-- C# 13, as the libraries are built: C# 14 turns MemoryMarshal.Cast on an array into a read-only span -->
+    <LangVersion>13</LangVersion>
     <ImplicitUsings>disable</ImplicitUsings>
     <ApplicationId>io.github.lejiww.triforge</ApplicationId>
     <ApplicationTitle>Triforge</ApplicationTitle>
