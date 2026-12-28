@@ -91,7 +91,7 @@ internal sealed class LoadingScreen
                 _waiting = false;
                 _endTime = _time;
             }
-            else if ((Pressed(Keys.L) || PadPressed(PadButton.Y)) && !OperatingSystem.IsAndroid())   // (a phone has nothing to open it with)
+            else if ((Pressed(Keys.L) || PadPressed(PadButton.Y)) && !(OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))   // (a phone has nothing to open it with)
                 OpenLog();
             else if (Pressed(Keys.Escape) || PadPressed(PadButton.Back))
                 QuitRequested = true;
@@ -311,7 +311,7 @@ internal sealed class LoadingScreen
             cy += 6 * s;
             shown++;
         }
-        string prompt = OperatingSystem.IsAndroid() ? EngineTexts.LoadingPromptPhone : EngineTexts.LoadingPrompt;
+        string prompt = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? EngineTexts.LoadingPromptPhone : EngineTexts.LoadingPrompt;
         ts = Math.Min(ts, width / _text.MeasureString(prompt).X);
         DrawText(sb, _text, prompt, new Vector2(x + width / 2 - _text.MeasureString(prompt).X * ts / 2, promptY + 6 * s),
                  Gold * (alpha * (0.75f + 0.25f * MathF.Sin((float)_time * 3))), ts);

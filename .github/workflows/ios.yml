@@ -1,0 +1,66 @@
+name: iPhone build
+
+# Builds the iOS app (unsigned) and keeps it as an artifact: Sideloadly signs it with the player's own Apple ID.
+# The content (shaders, fonts) is built for iOS on Windows, where MonoGame compiles shaders; the app on macOS.
+on:
+  push:
+    branches: ['iphone-build']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - name: Content for iOS
+        shell: bash
+        run: |
+          dotnet tool restore
+          cd src/Triforge/Content
+          dotnet mgcb /@:Content.mgcb /platform:iOS /outputDir:built /intermediateDir:obj-ios
+          find built -type f | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-ios
+          path: src/Triforge/Content/built
+
+  ios:
+    needs: content
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: content-ios
+          path: src/Triforge.iOS/ContentBuilt
+      - name: Xcode
+        run: |
+          ls /Applications | grep -i xcode
+          sudo xcode-select -s /Applications/Xcode_16.4.app
+          xcodebuild -version
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: iOS workload
+        run: dotnet workload install ios
+      - name: Build
+        run: dotnet build src/Triforge.iOS/Triforge.iOS.csproj -c Release -p:EnableCodeSigning=false -p:ApplicationVersion=${{ github.run_number }}
+      - name: Package (unsigned ipa)
+        run: |
+          APP=$(find src/Triforge.iOS/bin/Release -name "*.app" -maxdepth 4 -type d | head -1)
+          echo "app: $APP"; du -sh "$APP"
+          mkdir -p out/Payload && cp -R "$APP" out/Payload/
+          cd out && zip -qry Triforge-iOS-unsigned.ipa Payload && ls -la
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Triforge-iOS-unsigned
+          path: out/Triforge-iOS-unsigned.ipa

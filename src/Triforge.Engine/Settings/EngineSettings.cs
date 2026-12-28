@@ -42,7 +42,7 @@ public sealed class DisplaySettings
     public int RenderLines { get; set; }
     public bool Fullscreen { get; set; }
     /// <summary>The largest picture of its shape, not a whole multiple of the SNES's (a phone or a tablet: its screen is small).</summary>
-    public bool FillScreen { get; set; } = OperatingSystem.IsAndroid();
+    public bool FillScreen { get; set; } = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS());
     public bool VSync { get; set; }
     /// <summary>Pictures per second, 0 for no limit; the game itself stays at 60 frames per second.</summary>
     public int FpsLimit { get; set; } = 60;

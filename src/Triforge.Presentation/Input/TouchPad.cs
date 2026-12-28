@@ -60,7 +60,7 @@ internal static class TouchPad
     public static void PutBack() => Layout = "";
 
     /// <summary>This system plays by touch (--TF_TOUCH=density: a computer's test run does as if it did, fingers from --TF_FINGER).</summary>
-    public static bool Exists { get; } = OperatingSystem.IsAndroid() || Triforge.LaunchArgs.Has("TF_TOUCH");
+    public static bool Exists { get; } = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) || Triforge.LaunchArgs.Has("TF_TOUCH");
 
     /// <summary>The screen's pixels per point (a point: about a sixth of a millimetre), given by the system's side.</summary>
     public static float Density { get; set; } =

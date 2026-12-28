@@ -270,7 +270,7 @@ internal sealed class SpeedTest
         bool wide = Options[options] == "wide";
         (s.Display.AspectRatio, s.Display.TallerScreen) = (wide ? "21:9" : "4:3", wide);
         (s.Display.FillScreen, s.Display.MotionSmoothing, s.Display.ConsoleEnemies) = (true, true, false);
-        if (!s.Display.Fullscreen && !OperatingSystem.IsAndroid())   // (a phone: it has the screen already)
+        if (!s.Display.Fullscreen && !(OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))   // (a phone: it has the screen already)
             (s.Display.Fullscreen, s.Display.Resolution) = (true, "auto");
         PicturePresets.Choose(s, Options[options] switch { "fast" => PicturePreset.Fast, "balanced" => PicturePreset.Balanced, _ => PicturePreset.Beautiful });
         s.Effects.WorldMap = own.WorldMap;

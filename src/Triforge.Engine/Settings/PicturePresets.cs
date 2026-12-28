@@ -14,7 +14,7 @@ public enum PicturePreset { Fast, Balanced, Beautiful, Custom }
 public static class PicturePresets
 {
     /// <summary>The lines the picture is drawn with at most in Balanced: a phone's screen is small, and so is what draws on it.</summary>
-    private static readonly int s_lines = OperatingSystem.IsAndroid() ? 720 : 1080;
+    private static readonly int s_lines = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? 720 : 1080;
 
     /// <summary>The preset the settings are.</summary>
     public static PicturePreset Of(EngineSettings s)
@@ -54,7 +54,7 @@ public static class PicturePresets
                 Water = false, Lights = false, CloudShadows = false, DarkMiasma = false, Atmosphere = false, SoftShadows = false, ZoomEffects = false,
                 Filter = "", ScreenEffect = "",
                 // (the drawn world maps: a computer makes them with ease, a small phone does not)
-                RenderLines = OperatingSystem.IsAndroid() ? Lines(now) : now.RenderLines,
+                RenderLines = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? Lines(now) : now.RenderLines,
             };
         bool all = p == PicturePreset.Beautiful;
         return now with

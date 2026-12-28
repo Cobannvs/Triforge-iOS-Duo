@@ -17,7 +17,7 @@ namespace Triforge.Presentation;
 public static class WindowPicture
 {
     // (a phone's system takes each picture whole: nothing to add there)
-    private static readonly bool s_aside = !OperatingSystem.IsAndroid();
+    private static readonly bool s_aside = !(OperatingSystem.IsAndroid() || OperatingSystem.IsIOS());
     private static RenderTarget2D s_picture;
     private static bool s_drawing;
 

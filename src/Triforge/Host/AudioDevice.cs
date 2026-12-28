@@ -82,7 +82,7 @@ internal sealed class AudioDevice : IDisposable
             while (true)
             {
                 // Android moves the sound to a headset by itself: nothing to look at while it is heard.
-                bool idle = OperatingSystem.IsAndroid() && _open && !_lost;
+                bool idle = (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) && _open && !_lost;
                 _look.WaitOne(idle ? Timeout.Infinite : kEvery);
                 if (_closed || _open && _device == 0)
                     return;

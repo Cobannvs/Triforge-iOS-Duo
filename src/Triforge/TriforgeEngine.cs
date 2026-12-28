@@ -38,7 +38,7 @@ public sealed class TriforgeEngine : Game
     private readonly DeterminismTest _determinism = new();   // --TF_DETERMINISM
     private uint _pictures;   // pictures drawn (the tests' --TF_SHOTPICTURES)
     private readonly SceneMaker _sceneMaker = SceneMaker.Requested();   // --TF_PREVIEWSCENE: this run makes a preview's scene
-    private readonly PreviewScenes _scenes = SceneMaker.Active || OperatingSystem.IsAndroid() ? null : new();   // the options' live previews (made by a second game: none on Android)
+    private readonly PreviewScenes _scenes = SceneMaker.Active || (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? null : new();   // the options' live previews (made by a second game: none on Android)
     private readonly PreviewShots _previews = new();   // the HD effects' pictures of the options, from the player's game
     private readonly Moments _moments = new();
     private bool _mapShown;
@@ -71,7 +71,7 @@ public sealed class TriforgeEngine : Game
     {
         _graphics = new GraphicsDeviceManager(this);
         WindowPicture.Prepare(_graphics);
-#if ANDROID
+#if ANDROID || IOS
         Content.RootDirectory = "Content";   // (in the apk)
 #else
         // by its whole path: on macOS MonoGame looks for it in the application's Resources, one folder above the game's

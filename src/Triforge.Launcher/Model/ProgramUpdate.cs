@@ -322,7 +322,7 @@ public static class ProgramUpdate
     // A game, a GD Editor or a server of this very folder is open (an AppImage's keep the file they were started from).
     private static bool Running()
     {
-        if (OperatingSystem.IsAndroid() || s_copy.Value.Way == Way.AppImage)
+        if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) || s_copy.Value.Way == Way.AppImage)
             return false;
         string folder = Path.TrimEndingDirectorySeparator(GameInstall.Folder) + Path.DirectorySeparatorChar;
         foreach (string name in new[] { "Triforge", "TriforgeEditor", "Triforge.Server" })

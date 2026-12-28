@@ -68,7 +68,7 @@ public sealed class Display
                 return _screenRate;
             _screenRateAge = 0;
             _screenRate = 0;
-            if (OperatingSystem.IsAndroid())
+            if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
                 return 0;
             try
             {
@@ -116,7 +116,7 @@ public sealed class Display
         {
             var mode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
             aspect = (double)mode.Width / mode.Height;
-            if (OperatingSystem.IsAndroid() && aspect < 1)
+            if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) && aspect < 1)
                 aspect = 1 / aspect;   // (a phone's screen as it is held upright; the game is played lying down)
         }
         if (s_upright)
@@ -172,7 +172,7 @@ public sealed class Display
         var cfg = Config.Instance;
         // (a phone's window is the whole screen whatever the picture's shape: the screen is not to be set up again, and
         // perhaps lost, for a new aspect ratio)
-        if (OperatingSystem.IsAndroid())
+        if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
             return (0, 0, 0, 0, 0, Engine.Settings.SettingsStore.General.Display.Orientation);
         return (cfg.WindowWidth, cfg.WindowHeight, cfg.Fullscreen, _keptShape?.Width ?? SnesWidth, _keptShape?.Height ?? SnesHeight, Engine.Settings.SettingsStore.General.Display.Orientation);
     }
@@ -210,7 +210,7 @@ public sealed class Display
         if (d.WindowScale is not { } scale)
             return;
         d.WindowScale = null;
-        if (scale is < 1 or 3 or > 10 || d.Fullscreen || cfg.WindowWidth > 0 || OperatingSystem.IsAndroid())
+        if (scale is < 1 or 3 or > 10 || d.Fullscreen || cfg.WindowWidth > 0 || (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
             return;
         (cfg.WindowWidth, cfg.WindowHeight) = (Math.Max(SnesWidth * scale, kMinWindowWidth), Math.Max(SnesHeight * scale, kMinWindowHeight));
         d.Resolution = $"{cfg.WindowWidth}x{cfg.WindowHeight}";
@@ -235,7 +235,7 @@ public sealed class Display
             (w, h) = (GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width, GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height);
         else
             (w, h) = WindowOfItsOwn();
-        if (OperatingSystem.IsAndroid())   // (the whole screen: no window, no video mode)
+        if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))   // (the whole screen: no window, no video mode)
         {
             var mode = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
             (w, h) = (Math.Max(mode.Width, mode.Height), Math.Min(mode.Width, mode.Height));
@@ -261,7 +261,7 @@ public sealed class Display
         _appliedDisplay = DisplayKey();
         _graphics.ApplyChanges();
         ScreensChosen?.Invoke();   // (the window takes its new shape by itself, once the system has turned)
-        if (MinWindow && !OperatingSystem.IsAndroid())
+        if (MinWindow && !(OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
             try { SDL_SetWindowMinimumSize(_window.Handle, kMinWindowWidth, kMinWindowHeight); }
             catch (Exception ex) { GameLog.LogOnce("minsize", "window minimum size: " + ex.Message); }
     }
@@ -284,7 +284,7 @@ public sealed class Display
         bool vsync = Waits(cfg);
         if (DisplayKey() != _appliedDisplay)
             ApplyMode();
-        else if (OperatingSystem.IsAndroid())
+        else if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
             _graphics.SynchronizeWithVerticalRetrace = vsync;   // (the system always waits for its screen: nothing to apply)
         else if (_graphics.SynchronizeWithVerticalRetrace != vsync)
         {
@@ -304,7 +304,7 @@ public sealed class Display
     // and the screen, seen as a blink when it comes in the middle of the game).
     private static bool SetWaiting(bool vsync)
     {
-        if (OperatingSystem.IsAndroid())
+        if ((OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()))
             return false;
         try { return SDL_GL_SetSwapInterval(vsync ? 1 : 0) == 0; }
         catch (Exception ex)

@@ -230,7 +230,7 @@ internal static class EngineTexts
     public static readonly EngineText PauseOptions = Add("pause.options", "Options", "the pause menu");
     public static readonly EngineText PauseSave = Add("pause.save", "Save", "the pause menu");
     public static readonly EngineText PauseReset = Add("pause.reset", "Return to title screen", "the pause menu");
-    public static readonly EngineText PauseQuit = Add("pause.quit", OperatingSystem.IsAndroid() ? "Quit to the launcher" : OperatingSystem.IsLinux() ? "Quit the game" : "Quit to desktop", "the pause menu");
+    public static readonly EngineText PauseQuit = Add("pause.quit", (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? "Quit to the launcher" : OperatingSystem.IsLinux() ? "Quit the game" : "Quit to desktop", "the pause menu");
     public static readonly EngineText PauseSaved = Add("pause.saved", "Saved", "the pause menu, once saved");
     public static readonly EngineText PauseSaveAndReset = Add("pause.saveandreset", "Save and return to title", "the pause menu's question");
     public static readonly EngineText PauseSaveAndQuit = Add("pause.saveandquit", "Save and quit", "the pause menu's question");
@@ -241,7 +241,7 @@ internal static class EngineTexts
     public static readonly EngineText PauseBack = Add("pause.back", "Back", "the pause menu's question");
     public static readonly EngineText PauseUnsaved = Add("pause.unsaved", "Your progress since the last save is not saved yet.", "the pause menu's question");
     public static readonly EngineText PauseAskReset = Add("pause.askreset", "Return to the title screen?", "the pause menu's question");
-    public static readonly EngineText PauseAskQuit = Add("pause.askquit", OperatingSystem.IsAndroid() ? "Quit to the launcher?" : OperatingSystem.IsLinux() ? "Quit the game?" : "Quit to desktop?", "the pause menu's question");
+    public static readonly EngineText PauseAskQuit = Add("pause.askquit", (OperatingSystem.IsAndroid() || OperatingSystem.IsIOS()) ? "Quit to the launcher?" : OperatingSystem.IsLinux() ? "Quit the game?" : "Quit to desktop?", "the pause menu's question");
     public static readonly EngineText PauseTitle = Add("pause.title", "Paused", "the pause menu: its title");
     public static readonly EngineText PauseFile = Add("pause.file", "Game file {0}", "the pause menu: the game file played ({0}: 1, 2 or 3)");
     public static readonly EngineText PauseNoFile = Add("pause.nofile", "No game file is played", "the pause menu: on the title and the file select");
