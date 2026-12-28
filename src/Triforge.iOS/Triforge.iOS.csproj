@@ -20,7 +20,6 @@
     <RuntimeIdentifier>ios-arm64</RuntimeIdentifier>
     <!-- nothing trimmed: the mods may use any library -->
     <MtouchLink>None</MtouchLink>
-    <PublishTrimmed>false</PublishTrimmed>
     <!-- everything compiled ahead (iOS runs no JIT); the interpreter only for what is loaded later: the mods -->
     <MtouchInterpreter>-all</MtouchInterpreter>
     <MonoGamePlatform>iOS</MonoGamePlatform>
