@@ -52,13 +52,13 @@ jobs:
         with:
           dotnet-version: |
             9.0.x
-            10.0.x
+            10.0.1xx
       # .NET 10's iOS tools match the runner's Xcode 26 (.NET 11's want an Xcode not out yet)
       # The newest iOS tools want an Xcode the runner lacks: take the newest workload set whose iOS tools are for
       # Xcode 26, and the Xcode they name.
       - name: iOS workload
         run: |
-          V=$(dotnet --list-sdks | grep '^10\.' | tail -1 | cut -d' ' -f1)
+          V=$(dotnet --list-sdks | grep '^10\.0\.1' | tail -1 | cut -d' ' -f1)
           echo "{\"sdk\":{\"version\":\"$V\",\"rollForward\":\"latestPatch\"}}" > global.json
           dotnet --version
           dotnet workload search version --take 80 | tee sets.txt
