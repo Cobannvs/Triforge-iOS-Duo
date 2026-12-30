@@ -1,5 +1,7 @@
 # Triforge iOS – Duo Edition
 
+[![AI-Assisted Development · OpenAI Codex](https://img.shields.io/badge/AI--Assisted_Development-OpenAI_Codex-16765B)](#credits-and-license)
+
 **Experimental · Source release · Based on Triforge 1.0.6**
 
 This fork adapts Triforge's iOS launcher, game window and touch controls to iPhone Duo. The app can change size when the phone opens or closes, even if it never rotates. The launcher responds to the available width, and the game updates its picture and input coordinates together.
@@ -31,6 +33,8 @@ For an existing profile, open **Video** and select **Auto** for both **Screen or
 The [build guide](docs/dev/ios.md) covers automated builds, local compilation, signing considerations and a manual test plan. This release provides source code. Keep Apple credentials, signing files, ROMs, saves and extracted assets off GitHub.
 
 ## Credits and license
+
+OpenAI Codex wrote the Duo-specific layout changes, updated the build workflow, and drafted the resize tests, documentation, and release notes. The fork maintainer tested the initial build on a physical iPhone Duo and reported the cover display issue.
 
 - [Lejiww/Triforge](https://github.com/Lejiww/Triforge) created the C# port, launcher and modding tools.
 - [nerdfirestudio/Triforge](https://github.com/nerdfirestudio/Triforge/tree/87ba3f8cbc644f9af70ab142e9dbc06e279c41ff) provided the iOS port on the `iphone-build` branch.
